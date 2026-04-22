@@ -1,0 +1,373 @@
+[
+  { "id": "START", "type": "start", "text": "Good evening. Let's walk through your day." },
+
+  { "id": "SECTION_A1", "parentId": "START", "type": "section", "text": "Axis 1 - Locus (Internal vs External)" },
+
+  {
+    "id": "A1_Q1",
+    "parentId": "SECTION_A1",
+    "type": "question",
+    "text": "When something didn't go as planned today, what did you do first?",
+    "options": [
+      { "text": "Looked for what I could control", "signals": ["axis1:internal"] },
+      { "text": "Waited for direction", "signals": ["axis1:external"] },
+      { "text": "Adjusted approach and continued", "signals": ["axis1:internal"] },
+      { "text": "Delayed action, unsure what to do", "signals": ["axis1:external"] }
+    ]
+  },
+
+  {
+    "id": "A1_DECISION_1",
+    "parentId": "A1_Q1",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis1.internal > axis1.external", "goto": "A1_Q2_INT" },
+      { "if": "axis1.external >= axis1.internal", "goto": "A1_Q2_EXT" }
+    ]
+  },
+
+  {
+    "id": "A1_Q2_INT",
+    "type": "question",
+    "text": "You took action. What guided your decision most?",
+    "options": [
+      { "text": "What I could directly influence", "signals": ["axis1:internal"] },
+      { "text": "What had worked before", "signals": ["axis1:internal"] },
+      { "text": "Immediate constraints around me", "signals": ["axis1:external"] },
+      { "text": "What others expected", "signals": ["axis1:external"] }
+    ]
+  },
+
+  {
+    "id": "A1_Q2_EXT",
+    "type": "question",
+    "text": "You paused or waited. What held you back most?",
+    "options": [
+      { "text": "Lack of clarity on next steps", "signals": ["axis1:external"] },
+      { "text": "Dependence on others' input", "signals": ["axis1:external"] },
+      { "text": "Uncertainty about consequences", "signals": ["axis1:external"] },
+      { "text": "I wasn't sure what I could control", "signals": ["axis1:internal"] }
+    ]
+  },
+
+  {
+    "id": "A1_Q3_INT",
+    "parentId": "A1_Q2_INT",
+    "type": "question",
+    "text": "When something worked well today, what explains it best?",
+    "options": [
+      { "text": "Preparation or prior effort", "signals": ["axis1:internal"] },
+      { "text": "Favorable conditions", "signals": ["axis1:external"] },
+      { "text": "My ability to adapt", "signals": ["axis1:internal"] },
+      { "text": "Support from others", "signals": ["axis1:external"] }
+    ]
+  },
+
+  {
+    "id": "A1_Q3_EXT",
+    "parentId": "A1_Q2_EXT",
+    "type": "question",
+    "text": "When something worked well today, what explains it best?",
+    "options": [
+      { "text": "Preparation or prior effort", "signals": ["axis1:internal"] },
+      { "text": "Favorable conditions", "signals": ["axis1:external"] },
+      { "text": "My ability to adapt", "signals": ["axis1:internal"] },
+      { "text": "Support from others", "signals": ["axis1:external"] }
+    ]
+  },
+
+  {
+    "id": "A1_DECISION_2_INT",
+    "parentId": "A1_Q3_INT",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis1.internal > axis1.external", "goto": "A1_REFLECT_INT" },
+      { "if": "axis1.external >= axis1.internal", "goto": "A1_REFLECT_EXT" }
+    ]
+  },
+
+  {
+    "id": "A1_DECISION_2_EXT",
+    "parentId": "A1_Q3_EXT",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis1.internal > axis1.external", "goto": "A1_REFLECT_INT" },
+      { "if": "axis1.external >= axis1.internal", "goto": "A1_REFLECT_EXT" }
+    ]
+  },
+
+  {
+    "id": "A1_REFLECT_INT",
+    "type": "reflection",
+    "text": "You mentioned \"{A1_Q1.answer}\" earlier. In those moments, you looked for what you could influence. Not everything was in your control, but you didn’t step out of the situation either."
+  },
+
+  {
+    "id": "A1_REFLECT_EXT",
+    "type": "reflection",
+    "text": "You mentioned \"{A1_Q1.answer}\" earlier. A lot today felt driven by external factors — timing, clarity, others. Still, even within that, there were small decisions that were yours."
+  },
+
+  {
+    "id": "BRIDGE_1_2A",
+    "parentId": "A1_REFLECT_INT",
+    "type": "bridge",
+    "text": "Now shift from how you handled situations to what you contributed.",
+    "target": "SECTION_A2"
+  },
+
+  {
+    "id": "BRIDGE_1_2B",
+    "parentId": "A1_REFLECT_EXT",
+    "type": "bridge",
+    "text": "Now shift from how you handled situations to what you contributed.",
+    "target": "SECTION_A2"
+  },
+
+  { "id": "SECTION_A2", "type": "section", "text": "Axis 2 - Contribution vs Entitlement" },
+
+  {
+    "id": "A2_Q1",
+    "parentId": "SECTION_A2",
+    "type": "question",
+    "text": "Think of a moment where work extended beyond your task. What did you do?",
+    "options": [
+      { "text": "Stepped in to help without being asked", "signals": ["axis2:contribution"] },
+      { "text": "Focused only on my assigned work", "signals": ["axis2:entitlement"] },
+      { "text": "Helped after finishing my priorities", "signals": ["axis2:contribution"] },
+      { "text": "Noticed but chose not to act", "signals": ["axis2:entitlement"] }
+    ]
+  },
+
+  {
+    "id": "A2_DECISION_1",
+    "parentId": "A2_Q1",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis2.contribution > axis2.entitlement", "goto": "A2_Q2_CONTRIB" },
+      { "if": "axis2.entitlement >= axis2.contribution", "goto": "A2_Q2_ENT" }
+    ]
+  },
+
+  {
+    "id": "A2_Q2_CONTRIB",
+    "type": "question",
+    "text": "When you contributed, what motivated you most?",
+    "options": [
+      { "text": "Improving the overall outcome", "signals": ["axis2:contribution"] },
+      { "text": "Supporting someone else", "signals": ["axis2:contribution"] },
+      { "text": "Avoiding future issues", "signals": ["axis2:entitlement"] },
+      { "text": "Expecting recognition", "signals": ["axis2:entitlement"] }
+    ]
+  },
+
+  {
+    "id": "A2_Q2_ENT",
+    "type": "question",
+    "text": "When you held back, what influenced that decision?",
+    "options": [
+      { "text": "It wasn't my responsibility", "signals": ["axis2:entitlement"] },
+      { "text": "I prioritized my workload", "signals": ["axis2:entitlement"] },
+      { "text": "I wasn't sure I could add value", "signals": ["axis2:contribution"] },
+      { "text": "I expected others to step up", "signals": ["axis2:entitlement"] }
+    ]
+  },
+
+  {
+    "id": "A2_Q3_CONTRIB",
+    "parentId": "A2_Q2_CONTRIB",
+    "type": "question",
+    "text": "How did you think about recognition today?",
+    "options": [
+      { "text": "Focused on outcomes, not credit", "signals": ["axis2:contribution"] },
+      { "text": "Noticed uneven recognition", "signals": ["axis2:entitlement"] },
+      { "text": "Prioritized quality of work", "signals": ["axis2:contribution"] },
+      { "text": "Compared effort with others", "signals": ["axis2:entitlement"] }
+    ]
+  },
+
+  {
+    "id": "A2_Q3_ENT",
+    "parentId": "A2_Q2_ENT",
+    "type": "question",
+    "text": "How did you think about recognition today?",
+    "options": [
+      { "text": "Focused on outcomes, not credit", "signals": ["axis2:contribution"] },
+      { "text": "Noticed uneven recognition", "signals": ["axis2:entitlement"] },
+      { "text": "Prioritized quality of work", "signals": ["axis2:contribution"] },
+      { "text": "Compared effort with others", "signals": ["axis2:entitlement"] }
+    ]
+  },
+
+  {
+    "id": "A2_DECISION_2A",
+    "parentId": "A2_Q3_CONTRIB",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis2.contribution > axis2.entitlement", "goto": "A2_REFLECT_POS" },
+      { "if": "axis2.entitlement >= axis2.contribution", "goto": "A2_REFLECT_NEG" }
+    ]
+  },
+
+  {
+    "id": "A2_DECISION_2B",
+    "parentId": "A2_Q3_ENT",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis2.contribution > axis2.entitlement", "goto": "A2_REFLECT_POS" },
+      { "if": "axis2.entitlement >= axis2.contribution", "goto": "A2_REFLECT_NEG" }
+    ]
+  },
+
+  {
+    "id": "A2_REFLECT_POS",
+    "type": "reflection",
+    "text": "You chose to act beyond just your assigned work at times. That shift — from completing tasks to shaping outcomes — is where contribution starts becoming visible."
+  },
+
+  {
+    "id": "A2_REFLECT_NEG",
+    "type": "reflection",
+    "text": "Your attention stayed closer to defined responsibilities and expectations. That keeps things predictable, but it also limits how much impact you can create beyond your role."
+  },
+
+  {
+    "id": "BRIDGE_2_3A",
+    "parentId": "A2_REFLECT_POS",
+    "type": "bridge",
+    "text": "Now expand your view beyond yourself.",
+    "target": "SECTION_A3"
+  },
+
+  {
+    "id": "BRIDGE_2_3B",
+    "parentId": "A2_REFLECT_NEG",
+    "type": "bridge",
+    "text": "Now expand your view beyond yourself.",
+    "target": "SECTION_A3"
+  },
+
+  { "id": "SECTION_A3", "type": "section", "text": "Axis 3 - Self vs Others" },
+
+  {
+    "id": "A3_Q1",
+    "parentId": "SECTION_A3",
+    "type": "question",
+    "text": "When making decisions today, who did you primarily consider?",
+    "options": [
+      { "text": "My own workload and priorities", "signals": ["axis3:self"] },
+      { "text": "Team progress and dependencies", "signals": ["axis3:others"] },
+      { "text": "A specific colleague", "signals": ["axis3:others"] },
+      { "text": "End-user or customer impact", "signals": ["axis3:others"] }
+    ]
+  },
+
+  {
+    "id": "A3_DECISION_1",
+    "parentId": "A3_Q1",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis3.others > axis3.self", "goto": "A3_Q2_WIDE" },
+      { "if": "axis3.self >= axis3.others", "goto": "A3_Q2_NARROW" }
+    ]
+  },
+
+  {
+    "id": "A3_Q2_WIDE",
+    "type": "question",
+    "text": "When considering others, what influenced you most?",
+    "options": [
+      { "text": "Team outcomes", "signals": ["axis3:others"] },
+      { "text": "Individual challenges", "signals": ["axis3:others"] },
+      { "text": "System-level impact", "signals": ["axis3:others"] },
+      { "text": "Balancing my own priorities", "signals": ["axis3:self"] }
+    ]
+  },
+
+  {
+    "id": "A3_Q2_NARROW",
+    "type": "question",
+    "text": "When focused on your own work, what drove that focus?",
+    "options": [
+      { "text": "Meeting my deadlines", "signals": ["axis3:self"] },
+      { "text": "Managing my workload", "signals": ["axis3:self"] },
+      { "text": "Limited awareness of others' needs", "signals": ["axis3:self"] },
+      { "text": "Unclear connection to others' work", "signals": ["axis3:others"] }
+    ]
+  },
+
+  {
+    "id": "A3_Q3_WIDE",
+    "parentId": "A3_Q2_WIDE",
+    "type": "question",
+    "text": "Looking back, how broad was your perspective?",
+    "options": [
+      { "text": "Team-level", "signals": ["axis3:others"] },
+      { "text": "Individual-level", "signals": ["axis3:others"] },
+      { "text": "System-level", "signals": ["axis3:others"] },
+      { "text": "Mixed with self-priority", "signals": ["axis3:self"] }
+    ]
+  },
+
+  {
+    "id": "A3_Q3_NARROW",
+    "parentId": "A3_Q2_NARROW",
+    "type": "question",
+    "text": "Looking back, how broad was your perspective?",
+    "options": [
+      { "text": "Mostly self-focused", "signals": ["axis3:self"] },
+      { "text": "Some team awareness", "signals": ["axis3:others"] },
+      { "text": "Some individual awareness", "signals": ["axis3:others"] },
+      { "text": "Limited scope", "signals": ["axis3:self"] }
+    ]
+  },
+
+  {
+    "id": "A3_DECISION_2A",
+    "parentId": "A3_Q3_WIDE",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis3.others > axis3.self", "goto": "A3_REFLECT_POS" },
+      { "if": "axis3.self >= axis3.others", "goto": "A3_REFLECT_NEG" }
+    ]
+  },
+
+  {
+    "id": "A3_DECISION_2B",
+    "parentId": "A3_Q3_NARROW",
+    "type": "decision",
+    "conditions": [
+      { "if": "axis3.others > axis3.self", "goto": "A3_REFLECT_POS" },
+      { "if": "axis3.self >= axis3.others", "goto": "A3_REFLECT_NEG" }
+    ]
+  },
+
+  {
+    "id": "A3_REFLECT_POS",
+    "type": "reflection",
+    "text": "You considered perspectives beyond just your own work. When decisions include others — team, individuals, or users — the quality of those decisions tends to improve."
+  },
+
+  {
+    "id": "A3_REFLECT_NEG",
+    "type": "reflection",
+    "text": "Your focus stayed mostly within your own scope. That keeps execution tight, but it can also hide opportunities that only appear when you look beyond your immediate work."
+  },
+
+  {
+    "id": "SUMMARY",
+    "parentId": "A3_REFLECT_POS",
+    "type": "summary",
+    "text": "Today, you leaned {axis1.dominant} in how you handled situations, {axis2.dominant} in how you approached contribution, and {axis3.dominant} in how broadly you considered impact."
+  },
+
+  {
+    "id": "SUMMARY_B",
+    "parentId": "A3_REFLECT_NEG",
+    "type": "summary",
+    "text": "Today, you leaned {axis1.dominant} in how you handled situations, {axis2.dominant} in how you approached contribution, and {axis3.dominant} in how broadly you considered impact."
+  },
+
+  { "id": "END", "parentId": "SUMMARY", "type": "end", "text": "Session complete." },
+  { "id": "END_B", "parentId": "SUMMARY_B", "type": "end", "text": "Session complete." }
+]
